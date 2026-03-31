@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+        <html>
+          <head>
+            <title data-id="th-modified">Web Page</title>
+            
+          <meta property="og:title" content="Web Page" data-id="th-modified" ><meta name="description" content="code" data-id="th-modified" ><meta property="og:description" content="code" data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:url" content="https://blush-magdaia-52.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="blush-magdaia-52.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+          <body>
+            <!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" >
+  <meta name="theme-color" content="#0f1419" >
+  <title>Computer Networks Exam — Models 1 & 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" >
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" >
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --text: #e8edf4;
+      --muted: #8b9cb3;
+      --accent: #5eb0ff;
+      --accent-dim: rgba(94, 176, 255, 0.18);
+      --selected-bg: rgba(94, 176, 255, 0.28);
+      --selected-border: rgba(130, 200, 255, 0.95);
+      --selected-ring: rgba(94, 176, 255, 0.45);
+      --ok: #4ade9a;
+      --ok-bg: rgba(62, 207, 142, 0.18);
+      --bad: #ff8787;
+      --bad-bg: rgba(255, 107, 107, 0.18);
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 12px;
+      --font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(1rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+      min-height: 0;
+    }
+
+    main {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .panel-head--bottom {
+      margin-top: 1.75rem;
+      margin-bottom: 0;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .panel-head .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+      font-weight: 600;
+      padding: 0.65rem 1.1rem;
+      min-height: 44px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a1628;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .score-banner {
+      margin-top: 1.25rem;
+      margin-bottom: 0;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .score-banner.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(62, 207, 142, 0.35);
+    }
+
+    .score-banner.partial {
+      background: rgba(255, 193, 7, 0.12);
+      color: #ffc107;
+      border: 1px solid rgba(255, 193, 7, 0.35);
+    }
+
+    .q {
+      margin-bottom: 1.25rem;
+      padding: clamp(0.95rem, 3vw, 1.15rem) clamp(1rem, 3vw, 1.25rem);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .q-head {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .q-head .num {
+      display: inline-block;
+      min-width: 1.75rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-height: 48px;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .opt:hover {
+        background: rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    .opt.picked {
+      background: var(--selected-bg);
+      border-color: var(--selected-border);
+      box-shadow: 0 0 0 1px var(--selected-ring), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .opt.picked .key {
+      color: #b8dcff;
+      font-weight: 700;
+    }
+
+    .opt.picked .opt-text {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .opt:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .opt input {
+      flex-shrink: 0;
+      width: 1.2rem;
+      height: 1.2rem;
+      margin: 0.2rem 0 0;
+      accent-color: var(--accent);
+    }
+
+    .opt.correct {
+      background: var(--ok-bg) !important;
+      border-color: rgba(74, 222, 154, 0.75) !important;
+      box-shadow: 0 0 0 1px rgba(74, 222, 154, 0.35) !important;
+    }
+
+    .opt.wrong {
+      background: var(--bad-bg) !important;
+      border-color: rgba(255, 135, 135, 0.85) !important;
+      box-shadow: 0 0 0 1px rgba(255, 135, 135, 0.4) !important;
+    }
+
+    .opt .key {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 1.25rem;
+      font-size: 0.95em;
+    }
+
+    footer.site-note {
+      margin-top: auto;
+      padding-top: 1.75rem;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .panel-head--bottom {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 1.5rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .actions {
+        justify-content: stretch;
+      }
+
+      .actions .btn {
+        flex: 1;
+        min-height: 48px;
+      }
+
+      .q-head {
+        font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+      }
+    }
+
+    @media (min-width: 641px) {
+      .panel-head {
+        padding: 1.1rem 1.35rem;
+      }
+
+      .opt {
+        min-height: 44px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .wrap {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Mid-Term Exam</h1>
+      <p>Exam</p>
+    </header>
+
+    <main>
+      <div id="questions-all"></div>
+      <div id="score-all" class="score-banner" role="status"></div>
+      <div class="panel-head panel-head--bottom" aria-label="Unified Answer Key">
+        <div>
+          <h2>Check</h2>
+          <span class="meta">After answering, press “Check” to show the result for all questions</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-check">Check</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-note">Static file — works without a server. Open <code style="font-family:var(--font-mono)">index.html</code> in your browser.</footer>
+  </div>
+
+  <script>
+    const MODEL1 = {
+      id: "m1",
+      answers: [
+        "d","c","b","a","c","c","c","a","b","d","d","c","a","b","c",
+        "c","b","a","b","c"
+      ],
+      questions: [
+        { text: "TCP and UDP are ........................ layer protocols.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Application"], ["d", "Transport"]
+        ]},
+        { text: "Hub is working in the ...................... layer.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Physical"], ["d", "Transport"]
+        ]},
+        { text: "The IP address is a ....................... address.", opts: [
+          ["a", "correlation"], ["b", "logical"], ["c", "Physical"], ["d", "bridge"]
+        ]},
+        { text: "Frame is the general term for the PDU used at the ....................... layer.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Application"], ["d", "Transport"]
+        ]},
+        { text: "To send or receive mail, you should use ....................... in Application layer.", opts: [
+          ["a", "FTP"], ["b", "HTTP"], ["c", "SMTP"], ["d", "TELENT"]
+        ]},
+        { text: "The layer 7 of the OSI model is the ................... layer.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Application"], ["d", "Transport"]
+        ]},
+        { text: "................... layer is responsible for presenting the data in the proper format.", opts: [
+          ["a", "Application"], ["b", "Protocol"], ["c", "Presentation"], ["d", "Session"]
+        ]},
+        { text: "The........................... protocol is connectionless.", opts: [
+          ["a", "UDP"], ["b", "IP"], ["c", "TCP"], ["d", "a & b"]
+        ]},
+        { text: "In TCP protocol, the communication is starting with ......... way handshaking.", opts: [
+          ["a", "2"], ["b", "3"], ["c", "4"], ["d", "7"]
+        ]},
+        { text: "The HTTP uses port number ........... at the transport layer.", opts: [
+          ["a", "21, 22"], ["b", "23"], ["c", "25"], ["d", "80"]
+        ]},
+        { text: "The TCP header has .............. bytes long.", opts: [
+          ["a", "2"], ["b", "4"], ["c", "8"], ["d", "20"]
+        ]},
+        { text: "The data in layer 3 is named ......................", opts: [
+          ["a", "Segment"], ["b", "Frame"], ["c", "Packet"], ["d", "PDU"]
+        ]},
+        { text: "The TCP protocol is ..............................", opts: [
+          ["a", "connection-oriented"], ["b", "best effort"], ["c", "media independent"], ["d", "Non is correct"]
+        ]},
+        { text: "……… server is responsible for domains such as .com, edu, org, .net, .uk, jp, fr.", opts: [
+          ["a", "Root DNS"], ["b", "TLD"], ["c", "Local DNS"], ["d", "Switch"]
+        ]},
+        { text: "SSH is better than Telenet because it has…………...", opts: [
+          ["a", "Stronger authentication"], ["b", "Encrypts data"], ["c", "both a and b"], ["d", "Neither a or b"]
+        ]},
+        { text: "Which protocol dynamically configures clients with IP, subnet masks, and default gateways?", opts: [
+          ["a", "FTP"], ["b", "SMTP"], ["c", "DHCP"], ["d", "DNS"]
+        ]},
+        { text: "Primary function of a Web Cache when a browser requests an object?", opts: [
+          ["a", "Encrypts the HTTP request to the origin server"],
+          ["b", "Stores a local copy to serve future requests faster"],
+          ["c", "Assigns dynamic IP addresses"],
+          ["d", "Resolves domain name to IP"]
+        ]},
+        { text: "To track activities and identify returning users, HTTP servers use:", opts: [
+          ["a", "Cookies"], ["b", "MAC Addresses"], ["c", "Subnet Masks"], ["d", "DHCP Leases"]
+        ]},
+        { text: "Which element governs transfer of email between different mail servers?", opts: [
+          ["a", "MUA"], ["b", "MTA"], ["c", "SMTP"], ["d", "MDA"]
+        ]},
+        { text: "Tool to show default DNS server and query a domain for its IP?", opts: [
+          ["a", "ipconfig /flushdns"], ["b", "ping"], ["c", "nslookup"], ["d", "telnet"]
+        ]}
+      ]
+    };
+
+    const MODEL2 = {
+      id: "m2",
+      answers: [
+        "b","b","b","b","b","c","c","b","b","a","b","a","b","a","c",
+        "c","b","c","a","d"
+      ],
+      questions: [
+        { text: "IPv4, ICMP and IPv6 are ....................... layer protocols.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Application"], ["d", "Transport"]
+        ]},
+        { text: "The encapsulation process is done during ......................... data.", opts: [
+          ["a", "receiving"], ["b", "Sending"], ["c", "clearing"], ["d", "setting"]
+        ]},
+        { text: "LAN, WAN and MAN are Network .....................", opts: [
+          ["a", "devices"], ["b", "Type"], ["c", "topology"], ["d", "Protocol"]
+        ]},
+        { text: "Hubs, switches, and wireless access points are ..................... Devices.", opts: [
+          ["a", "End"], ["b", "Access"], ["c", "Internetworking"], ["d", "Security"]
+        ]},
+        { text: "The socket address is the concatenation of ................................addresses.", opts: [
+          ["a", "Port & MAC"], ["b", "IP & Port"], ["c", "MAC & IP"], ["d", "Non"]
+        ]},
+        { text: "In TCP protocol, the communication is ending with ......... way handshaking.", opts: [
+          ["a", "2"], ["b", "3"], ["c", "4"], ["d", "7"]
+        ]},
+        { text: "The Segmentation and Multiplexing of data is done in layer . ......................", opts: [
+          ["a", "2"], ["b", "3"], ["c", "4"], ["d", "7"]
+        ]},
+        { text: "Packet is a combination between ...................header and segment.", opts: [
+          ["a", "TCP"], ["b", "IP"], ["c", "Data link"], ["d", "Application"]
+        ]},
+        { text: "The Telnet uses port number ........... at the transport layer.", opts: [
+          ["a", "21, 22"], ["b", "23"], ["c", "25"], ["d", "80"]
+        ]},
+        { text: "The........................... protocol is communicating with low overhead.", opts: [
+          ["a", "UDP"], ["b", "IP"], ["c", "TCP"], ["d", "a & b"]
+        ]},
+        { text: "Packet is the general term for the PDU used at the ...................... layer.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Application"], ["d", "Transport"]
+        ]},
+        { text: "Switch is working in the ...................... layer.", opts: [
+          ["a", "Data link"], ["b", "Network"], ["c", "Physical"], ["d", "Transport"]
+        ]},
+        { text: "The default TTL for positive DNS responses is …………...", opts: [
+          ["a", "5 minutes"], ["b", "24 hours"], ["c", "5 Hours"], ["d", "24 Minutes"]
+        ]},
+        { text: "........... is used to transfer files that make up the Web pages of the World Wide Web.", opts: [
+          ["a", "HTTP"], ["b", "SMTP"], ["c", "DNS"], ["d", "FTP"]
+        ]},
+        { text: "The UDP header has .............. bytes long.", opts: [
+          ["a", "2"], ["b", "4"], ["c", "8"], ["d", "20"]
+        ]},
+        { text: "Command to manually delete DNS cache entries on Windows?", opts: [
+          ["a", "nslookup"], ["b", "ipconfig /displaydns"], ["c", "ipconfig /flushdns"], ["d", "ping"]
+        ]},
+        { text: "Query from DNS client (Host) to Local DNS Server is called:", opts: [
+          ["a", "Iterative"], ["b", "Recursive"], ["c", "Root"], ["d", "TLD"]
+        ]},
+        { text: "HTTP header to keep TCP connection open (persistent)?", opts: [
+          ["a", "Accept-Language:"], ["b", "User-Agent:"], ["c", "Connection: Keep-Alive"], ["d", "Host:"]
+        ]},
+        { text: "In P2P, end devices (peers):", opts: [
+          ["a", "Can function as either server or client"],
+          ["b", "Require a dedicated server"],
+          ["c", "Only function as clients"],
+          ["d", "Do not share resources directly"]
+        ]},
+        { text: "Protocol for remote VTY session with plain text (no encryption)?", opts: [
+          ["a", "SSH"], ["b", "FTP"], ["c", "HTTP"], ["d", "Telnet"]
+        ]}
+      ]
+    };
+
+    const COMBINED = {
+      id: "all",
+      answers: [...MODEL1.answers, ...MODEL2.answers],
+      questions: [...MODEL1.questions, ...MODEL2.questions]
+    };
+
+    function renderCombined() {
+      const el = document.getElementById("questions-all");
+      const { questions, id, answers } = COMBINED;
+      let html = "";
+      questions.forEach((q, i) => {
+        const name = `${id}-q${i}`;
+        const correct = answers[i];
+        const optsHtml = q.opts.map(([key, label]) => `
+          <label class="opt" data-correct="${key === correct}">
+            <input type="radio" name="${name}" value="${key}" />
+            <span class="key">${key}.</span>
+            <span class="opt-text">${escapeHtml(label)}</span>
+          </label>
+        `).join("");
+        html += `
+          <div class="q" data-q="${i}">
+            <div class="q-head"><span class="num">${i + 1}.</span> ${escapeHtml(q.text)}</div>
+            <div class="opts">${optsHtml}</div>
+          </div>
+        `;
+      });
+      el.innerHTML = html;
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function checkModel(model) {
+      const { id, answers } = model;
+      const container = document.getElementById(`questions-${id}`);
+      const scoreEl = document.getElementById(`score-${id}`);
+      let correct = 0;
+      const total = answers.length;
+
+      container.querySelectorAll(".q").forEach((block, i) => {
+        const right = answers[i];
+        const labels = block.querySelectorAll(".opt");
+        const selected = block.querySelector(`input[name="${id}-q${i}"]:checked`);
+
+        labels.forEach((lab) => {
+          lab.classList.remove("correct", "wrong");
+          const key = lab.querySelector("input").value;
+          if (key === right) lab.classList.add("correct");
+        });
+
+        if (selected) {
+          if (selected.value === right) {
+            correct++;
+          } else {
+            labels.forEach((lab) => {
+              if (lab.querySelector("input").value === selected.value) {
+                lab.classList.add("wrong");
+              }
+            });
+          }
+        }
+      });
+
+      scoreEl.className = "score-banner show " + (correct === total ? "ok" : "partial");
+      scoreEl.textContent = `Score: ${correct} / ${total} (${Math.round((correct / total) * 100)}%)`;
+    }
+
+    function resetModel(model) {
+      const { id } = model;
+      document.getElementById(`questions-${id}`).querySelectorAll("input[type=radio]").forEach((r) => {
+        r.checked = false;
+      });
+      document.getElementById(`questions-${id}`).querySelectorAll(".opt").forEach((lab) => {
+        lab.classList.remove("correct", "wrong", "picked");
+      });
+      const scoreEl = document.getElementById(`score-${id}`);
+      scoreEl.className = "score-banner";
+      scoreEl.textContent = "";
+    }
+
+    function syncPickedRadios(container, groupName) {
+      container.querySelectorAll(`input[name="${groupName}"]`).forEach((inp) => {
+        const lab = inp.closest(".opt");
+        if (lab) lab.classList.toggle("picked", inp.checked);
+      });
+    }
+
+    renderCombined();
+
+    document.getElementById("questions-all").addEventListener("change", (e) => {
+      const t = e.target;
+      if (t.type !== "radio" || !t.name) return;
+      syncPickedRadios(document.getElementById("questions-all"), t.name);
+    });
+
+    document.getElementById("btn-check").addEventListener("click", () => checkModel(COMBINED));
+    document.getElementById("btn-reset").addEventListener("click", () => resetModel(COMBINED));
+  </script>
+</body>
+</html>
+
+          </body>
+        </html>
